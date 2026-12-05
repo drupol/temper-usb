@@ -1,0 +1,20 @@
+# udev rules for USB TEMPer thermometers and hygrometers
+# Grants read and write access to local users (via uaccess) and members of the
+# plugdev (HIDRaw) or dialout (serial TTY) groups.
+
+# Microdia / RDing TEMPer (0c45:7401, 0c45:7402)
+KERNEL=="hidraw*", SUBSYSTEM=="hidraw", ATTRS{idVendor}=="0c45", ATTRS{idProduct}=="7401", MODE="0660", GROUP="plugdev", TAG+="uaccess"
+KERNEL=="hidraw*", SUBSYSTEM=="hidraw", ATTRS{idVendor}=="0c45", ATTRS{idProduct}=="7402", MODE="0660", GROUP="plugdev", TAG+="uaccess"
+
+# PCsensor TEMPer (413d:2107)
+KERNEL=="hidraw*", SUBSYSTEM=="hidraw", ATTRS{idVendor}=="413d", ATTRS{idProduct}=="2107", MODE="0660", GROUP="plugdev", TAG+="uaccess"
+
+# QinHeng Electronics / WCH CH341 & TEMPer (1a86:5523, 1a86:e025)
+KERNEL=="hidraw*", SUBSYSTEM=="hidraw", ATTRS{idVendor}=="1a86", ATTRS{idProduct}=="5523", MODE="0660", GROUP="plugdev", TAG+="uaccess"
+SUBSYSTEM=="tty", ATTRS{idVendor}=="1a86", ATTRS{idProduct}=="5523", MODE="0660", GROUP="dialout", TAG+="uaccess"
+KERNEL=="hidraw*", SUBSYSTEM=="hidraw", ATTRS{idVendor}=="1a86", ATTRS{idProduct}=="e025", MODE="0660", GROUP="plugdev", TAG+="uaccess"
+SUBSYSTEM=="tty", ATTRS{idVendor}=="1a86", ATTRS{idProduct}=="e025", MODE="0660", GROUP="dialout", TAG+="uaccess"
+
+# PCsensor TEMPer (3553:a001)
+KERNEL=="hidraw*", SUBSYSTEM=="hidraw", ATTRS{idVendor}=="3553", ATTRS{idProduct}=="a001", MODE="0660", GROUP="plugdev", TAG+="uaccess"
+SUBSYSTEM=="tty", ATTRS{idVendor}=="3553", ATTRS{idProduct}=="a001", MODE="0660", GROUP="dialout", TAG+="uaccess"

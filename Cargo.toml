@@ -1,0 +1,23 @@
+[package]
+name = "temper-usb"
+version = "1.0.0"
+edition = "2024"
+authors = ["Pol Dellaiera <pol.dellaiera@protonmail.com>"]
+description = "A command-line utility for reading temperature and humidity from USB TEMPer sensors on Linux"
+license = "EUPL-1.2"
+readme = "README.md"
+repository = "https://github.com/drupol/temper-usb"
+homepage = "https://github.com/drupol/temper-usb"
+keywords = ["temper", "thermometer", "hygrometer", "usb", "hidraw"]
+categories = ["command-line-utilities", "hardware-support"]
+
+[dependencies]
+anyhow = "1.0"
+byteorder = "1.4"
+clap = { version = "4.4", features = ["derive"] }
+hex = "0.4"
+nix = { version = "0.27", features = ["fs", "poll"] }
+regex = "1.10"
+serde = { version = "1.0", features = ["derive"] }
+serde_json = "1.0"
+serialport = { version = "4.2", default-features = false }
